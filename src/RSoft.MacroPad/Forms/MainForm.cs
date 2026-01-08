@@ -77,7 +77,8 @@ namespace RSoft.MacroPad.Forms
         private void SetUsbStatus(bool connected)
         {
             lblStatus.Text = connected ? "Connected" : "Disconnected";
-            lblStatus.BackColor = connected ? Color.FromArgb(0, 128, 0) : Color.FromArgb(128, 0, 0);
+            lblStatus.BackColor = connected ? Infrastructure.ModernTheme.Colors.Success : Infrastructure.ModernTheme.Colors.Error;
+            lblStatus.ForeColor = Infrastructure.ModernTheme.Colors.TextPrimary;
             tsSend.Enabled = connected;
         }
 
