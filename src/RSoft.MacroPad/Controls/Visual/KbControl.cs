@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using RSoft.MacroPad.BLL.Infrasturture.Model;
+using RSoft.MacroPad.Infrastructure;
 
 namespace RSoft.MacroPad.Controls.Visual
 {
@@ -12,8 +13,8 @@ namespace RSoft.MacroPad.Controls.Visual
         public static Color BorderColor { get; set; }
         public static Color ControlColor { get; set; }
         public static Color TextColor { get; set; }
-        public static Color HighlightedColor => Color.FromArgb(0x40800000);
-        public static Color HoverColor => Color.FromArgb(0x20000000);
+        public static Color HighlightedColor => Color.FromArgb(100, ModernTheme.Colors.Primary);
+        public static Color HoverColor => Color.FromArgb(50, ModernTheme.Colors.PrimaryLight);
 
         public static float BorderSize { get; set; } = 2;
 
@@ -51,10 +52,11 @@ namespace RSoft.MacroPad.Controls.Visual
             var p = new T();
             p.Tag = --idx;
             p.BackColor = Color.Transparent;
-            p.Font = new Font(p.Font.FontFamily, 12f, FontStyle.Bold);
+            p.ForeColor = ModernTheme.Colors.TextPrimary;
+            p.Font = ModernTheme.Fonts.GetFont(10f, FontStyle.Bold);
             p.MouseEnter += (s, e) => p.BackColor = HoverColor;
-            p.MouseLeave += (s, e) => p.BackColor = _highlightedAction == InputActions[idx] 
-                ? HighlightedColor 
+            p.MouseLeave += (s, e) => p.BackColor = _highlightedAction == InputActions[idx]
+                ? HighlightedColor
                 : Color.Transparent;
             p.Click += (s, e) => ActionClicked?.Invoke(this, InputActions[idx]);
             _zones.Add(p);

@@ -44,12 +44,11 @@ namespace RSoft.MacroPad.Controls.Visual
         {
             InitializeComponent();
 
-            unchecked {
-                _backdropColor = Color.FromArgb((int)0xFF446688);
-                _buttonColor = Color.FromArgb((int)0xFFCCCCCC);
-                _textColor = Color.FromArgb((int)0xFF000020);
-                _borderColor = Color.Black;
-            }
+            // Modern color scheme
+            _backdropColor = ModernTheme.Colors.BackgroundLight;
+            _buttonColor = ModernTheme.Colors.Surface;
+            _textColor = ModernTheme.Colors.TextPrimary;
+            _borderColor = ModernTheme.Colors.Border;
 
             FunctionSelected += (s, e) => Highlight(e);
         }
@@ -96,6 +95,8 @@ namespace RSoft.MacroPad.Controls.Visual
             nameLabel.Left = 0;
             nameLabel.Top = 4;
             nameLabel.AutoSize = true;
+            nameLabel.ForeColor = ModernTheme.Colors.TextPrimary;
+            nameLabel.Font = ModernTheme.Fonts.GetFont(9F, FontStyle.Bold);
             var products = string.Join(", ", KeyboardLayout.Products.Select(p => $"{p.VendorId}:{p.ProductId}"));
             nameLabel.Text = $"{KeyboardLayout.Name} ({products})";
             nameLabel.PerformLayout();
@@ -113,7 +114,9 @@ namespace RSoft.MacroPad.Controls.Visual
                         Location = new Point(x, 0),
                         Size = new Size(50, 24),
                         Checked = i == 0,
-                        Tag = (byte)(i + 1)
+                        Tag = (byte)(i + 1),
+                        ForeColor = ModernTheme.Colors.TextPrimary,
+                        Font = ModernTheme.Fonts.GetFont(9F)
                     };
                     rb.Click += LayerChanged;
                     Controls.Add(rb);

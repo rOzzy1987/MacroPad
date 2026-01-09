@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(KeyboardFunction));
-            tabControl1 = new System.Windows.Forms.TabControl();
+            tabControl1 = new Infrastructure.ModernTabControl();
             tabFunction = new System.Windows.Forms.TabPage();
-            tabControl2 = new System.Windows.Forms.TabControl();
+            tabControl2 = new Infrastructure.ModernTabControl();
             tabSequence = new System.Windows.Forms.TabPage();
             keyTab1 = new Tabs.KeyTab();
             tabMedia = new System.Windows.Forms.TabPage();
@@ -48,56 +48,61 @@
             tabMouse.SuspendLayout();
             tabLed.SuspendLayout();
             SuspendLayout();
-            // 
+            //
             // tabControl1
-            // 
+            //
+            tabControl1.BackColor = Infrastructure.ModernTheme.Colors.BackgroundCard;
             tabControl1.Controls.Add(tabFunction);
             tabControl1.Controls.Add(tabLed);
             tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
+            tabControl1.Font = Infrastructure.ModernTheme.Fonts.GetFont(9F);
             tabControl1.Location = new System.Drawing.Point(0, 0);
             tabControl1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
             tabControl1.Size = new System.Drawing.Size(1245, 517);
             tabControl1.TabIndex = 0;
-            // 
+            //
             // tabFunction
-            // 
+            //
+            tabFunction.BackColor = Infrastructure.ModernTheme.Colors.BackgroundCard;
             tabFunction.Controls.Add(tabControl2);
-            tabFunction.Location = new System.Drawing.Point(4, 24);
+            tabFunction.ForeColor = Infrastructure.ModernTheme.Colors.TextPrimary;
+            tabFunction.Location = new System.Drawing.Point(4, 44);
             tabFunction.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabFunction.Name = "tabFunction";
-            tabFunction.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabFunction.Size = new System.Drawing.Size(1237, 489);
+            tabFunction.Padding = new System.Windows.Forms.Padding(12, 12, 12, 12);
+            tabFunction.Size = new System.Drawing.Size(1237, 469);
             tabFunction.TabIndex = 0;
-            tabFunction.Text = "Key functions";
-            tabFunction.UseVisualStyleBackColor = true;
-            // 
+            tabFunction.Text = "Key Functions";
+            //
             // tabControl2
-            // 
-            tabControl2.Appearance = System.Windows.Forms.TabAppearance.FlatButtons;
+            //
+            tabControl2.BackColor = Infrastructure.ModernTheme.Colors.BackgroundCard;
             tabControl2.Controls.Add(tabSequence);
             tabControl2.Controls.Add(tabMedia);
             tabControl2.Controls.Add(tabMouse);
             tabControl2.Dock = System.Windows.Forms.DockStyle.Fill;
-            tabControl2.Location = new System.Drawing.Point(4, 3);
+            tabControl2.Font = Infrastructure.ModernTheme.Fonts.GetFont(9F);
+            tabControl2.Location = new System.Drawing.Point(12, 12);
             tabControl2.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabControl2.Name = "tabControl2";
             tabControl2.SelectedIndex = 0;
-            tabControl2.Size = new System.Drawing.Size(1229, 483);
+            tabControl2.Size = new System.Drawing.Size(1213, 445);
             tabControl2.TabIndex = 0;
-            // 
+            //
             // tabSequence
-            // 
+            //
+            tabSequence.BackColor = Infrastructure.ModernTheme.Colors.BackgroundCard;
             tabSequence.Controls.Add(keyTab1);
-            tabSequence.Location = new System.Drawing.Point(4, 27);
+            tabSequence.ForeColor = Infrastructure.ModernTheme.Colors.TextPrimary;
+            tabSequence.Location = new System.Drawing.Point(4, 44);
             tabSequence.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabSequence.Name = "tabSequence";
-            tabSequence.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabSequence.Size = new System.Drawing.Size(1221, 452);
+            tabSequence.Padding = new System.Windows.Forms.Padding(12, 12, 12, 12);
+            tabSequence.Size = new System.Drawing.Size(1205, 397);
             tabSequence.TabIndex = 0;
-            tabSequence.Text = "Key sequence";
-            tabSequence.UseVisualStyleBackColor = true;
+            tabSequence.Text = "Key Sequence";
             // 
             // keyTab1
             // 
@@ -112,18 +117,19 @@
             keyTab1.SequenceMaxLength = 18;
             keyTab1.Size = new System.Drawing.Size(1213, 185);
             keyTab1.TabIndex = 0;
-            // 
+            //
             // tabMedia
-            // 
+            //
+            tabMedia.BackColor = Infrastructure.ModernTheme.Colors.BackgroundCard;
             tabMedia.Controls.Add(mediaKeyTab1);
-            tabMedia.Location = new System.Drawing.Point(4, 27);
+            tabMedia.ForeColor = Infrastructure.ModernTheme.Colors.TextPrimary;
+            tabMedia.Location = new System.Drawing.Point(4, 44);
             tabMedia.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabMedia.Name = "tabMedia";
-            tabMedia.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabMedia.Size = new System.Drawing.Size(1221, 452);
+            tabMedia.Padding = new System.Windows.Forms.Padding(12, 12, 12, 12);
+            tabMedia.Size = new System.Drawing.Size(1205, 397);
             tabMedia.TabIndex = 1;
-            tabMedia.Text = "Media  key";
-            tabMedia.UseVisualStyleBackColor = true;
+            tabMedia.Text = "Media Key";
             // 
             // mediaKeyTab1
             // 
@@ -137,17 +143,19 @@
             mediaKeyTab1.Name = "mediaKeyTab1";
             mediaKeyTab1.Size = new System.Drawing.Size(1213, 138);
             mediaKeyTab1.TabIndex = 0;
-            // 
+            //
             // tabMouse
-            // 
+            //
+            tabMouse.BackColor = Infrastructure.ModernTheme.Colors.BackgroundCard;
             tabMouse.Controls.Add(mouseButtonsTab1);
-            tabMouse.Location = new System.Drawing.Point(4, 27);
+            tabMouse.ForeColor = Infrastructure.ModernTheme.Colors.TextPrimary;
+            tabMouse.Location = new System.Drawing.Point(4, 44);
             tabMouse.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabMouse.Name = "tabMouse";
-            tabMouse.Size = new System.Drawing.Size(1221, 452);
+            tabMouse.Padding = new System.Windows.Forms.Padding(12, 12, 12, 12);
+            tabMouse.Size = new System.Drawing.Size(1205, 397);
             tabMouse.TabIndex = 2;
             tabMouse.Text = "Mouse";
-            tabMouse.UseVisualStyleBackColor = true;
             // 
             // mouseButtonsTab1
             // 
@@ -161,18 +169,19 @@
             mouseButtonsTab1.Name = "mouseButtonsTab1";
             mouseButtonsTab1.Size = new System.Drawing.Size(1221, 138);
             mouseButtonsTab1.TabIndex = 0;
-            // 
+            //
             // tabLed
-            // 
+            //
+            tabLed.BackColor = Infrastructure.ModernTheme.Colors.BackgroundCard;
             tabLed.Controls.Add(ledTab1);
-            tabLed.Location = new System.Drawing.Point(4, 24);
+            tabLed.ForeColor = Infrastructure.ModernTheme.Colors.TextPrimary;
+            tabLed.Location = new System.Drawing.Point(4, 44);
             tabLed.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabLed.Name = "tabLed";
-            tabLed.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabLed.Size = new System.Drawing.Size(1237, 489);
+            tabLed.Padding = new System.Windows.Forms.Padding(12, 12, 12, 12);
+            tabLed.Size = new System.Drawing.Size(1237, 469);
             tabLed.TabIndex = 1;
-            tabLed.Text = "LED mode";
-            tabLed.UseVisualStyleBackColor = true;
+            tabLed.Text = "LED Mode";
             // 
             // ledTab1
             // 
@@ -209,10 +218,10 @@
 
         #endregion
 
-        private System.Windows.Forms.TabControl tabControl1;
+        private Infrastructure.ModernTabControl tabControl1;
         private System.Windows.Forms.TabPage tabFunction;
         private System.Windows.Forms.TabPage tabLed;
-        private System.Windows.Forms.TabControl tabControl2;
+        private Infrastructure.ModernTabControl tabControl2;
         private System.Windows.Forms.TabPage tabSequence;
         private System.Windows.Forms.TabPage tabMedia;
         private System.Windows.Forms.TabPage tabMouse;
